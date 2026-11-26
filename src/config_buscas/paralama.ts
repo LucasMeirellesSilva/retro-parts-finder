@@ -4,6 +4,7 @@ import { regraPesquisa, regraSemTermosExcluidos } from "../main/regras.js";
 const termosExcluidosParalama = ["suporte", "coxim"];
 
 export const buscaParalamaDianteiro: ConfiguracaoBusca = {
+  termoPesquisa: "paralama dianteiro",
   regras: [
     regraPesquisa,
     regraSemTermosExcluidos([
@@ -16,6 +17,7 @@ export const buscaParalamaDianteiro: ConfiguracaoBusca = {
 };
 
 export const buscaParalamaTraseiro: ConfiguracaoBusca = {
+  termoPesquisa: "paralama traseiro",
   regras: [
     regraPesquisa,
     regraSemTermosExcluidos([

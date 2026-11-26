@@ -1,5 +1,9 @@
 {
   "type": "module",
+  "scripts": {
+    "test": "tsx --test src/**/*.test.ts",
+    "typecheck": "tsc --noEmit -p src/tsconfig.json"
+  },
   "dependencies": {
     "playwright": "^1.63.0"
   },

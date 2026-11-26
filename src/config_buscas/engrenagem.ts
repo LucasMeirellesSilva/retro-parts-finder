@@ -64,6 +64,7 @@ function criarBuscaEngrenagemCambio({
   tipo,
 }: ConfiguracaoBuscaEngrenagemCambio): ConfiguracaoBusca {
   return {
+    termoPesquisa: "engrenagem cambio",
     regras: [
       regraPesquisa,
       regraEngrenagem,
@@ -147,6 +148,7 @@ export const buscaEngrenagem6AMovida = criarBuscaEngrenagemCambio({
 });
 
 export const buscaEngrenagensCambio: ConfiguracaoBusca<EngrenagemCambio> = {
+  termoPesquisa: "engrenagem cambio",
   regras: [
     regraPesquisa,
     regraEngrenagem,
@@ -162,6 +164,7 @@ export const buscaEngrenagensCambio: ConfiguracaoBusca<EngrenagemCambio> = {
 };
 
 export const buscaEngrenagensTacometro: ConfiguracaoBusca<TipoEngrenagem> = {
+  termoPesquisa: "engrenagem tacometro",
   regras: [
     regraPesquisa,
     regraEngrenagem,

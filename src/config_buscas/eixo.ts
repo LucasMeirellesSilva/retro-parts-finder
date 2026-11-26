@@ -2,6 +2,7 @@ import { ConfiguracaoBusca } from "../main/tipos.js";
 import { regraPesquisa, regraSemTermosExcluidos } from "../main/regras.js";
 
 export const buscaEixoPrimario: ConfiguracaoBusca = {
+  termoPesquisa: "eixo primario",
   regras: [
     regraPesquisa,
     regraSemTermosExcluidos([
@@ -16,6 +17,7 @@ export const buscaEixoPrimario: ConfiguracaoBusca = {
 };
 
 export const buscaEixoSecundario: ConfiguracaoBusca = {
+  termoPesquisa: "eixo secundario",
   regras: [
     regraPesquisa,
     regraSemTermosExcluidos([
@@ -28,6 +30,7 @@ export const buscaEixoSecundario: ConfiguracaoBusca = {
 };
 
 export const buscaEixoPedal: ConfiguracaoBusca = {
+  termoPesquisa: "eixo pedal",
   regras: [
     regraPesquisa,
     regraSemTermosExcluidos([

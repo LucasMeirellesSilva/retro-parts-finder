@@ -3,6 +3,7 @@ import {
   ConfiguracaoBusca,
   ResultadoExtracao,
   ContextoBusca,
+  ResultadoBusca,
 } from "./tipos.js";
 
 import normalizarTexto from "../util/normalizarTexto.js";
@@ -36,13 +37,12 @@ export default function encontrarProdutos<T>(
   let grupos: Record<string, Produto[]> | undefined;
 
   if (config.extrator && config.chaveGrupo) {
-    const extrator = config.extrator;
     const chaveGrupo = config.chaveGrupo;
 
     grupos = {};
 
-    for (const produto of filtrados) {
-      const extracoes = extrator(produto.titulo);
+    for (const resultado of resultadosExtracao ?? []) {
+      const { produto, extracoes } = resultado;
 
       const gruposDoProduto = new Set(
         extracoes.map(chaveGrupo),
@@ -59,5 +59,5 @@ export default function encontrarProdutos<T>(
     filtrados,
     resultadosExtracao,
     grupos,
-  };
+  } satisfies ResultadoBusca<T>;
 }

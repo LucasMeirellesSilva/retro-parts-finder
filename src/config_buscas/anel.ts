@@ -10,6 +10,7 @@ import {
 } from "../main/regras.js";
 
 export const buscaAneis: ConfiguracaoBusca<string> = {
+  termoPesquisa: "anel",
   regras: [
     regraPesquisa,
     regraAneis,

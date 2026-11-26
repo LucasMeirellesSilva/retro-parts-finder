@@ -7,6 +7,7 @@ const termosExcluidosBalancim = [
 ]
 
 export const buscaBalamcimA : ConfiguracaoBusca<ExtracaoBalancim> = {
+    termoPesquisa: "balancim",
     regras: [
         regraPesquisa,
         regraSemTermosExcluidos(termosExcluidosBalancim),
@@ -16,6 +17,7 @@ export const buscaBalamcimA : ConfiguracaoBusca<ExtracaoBalancim> = {
 }
 
 export const buscaBalamcimB: ConfiguracaoBusca<ExtracaoBalancim> = {
+    termoPesquisa: "balancim",
     regras: [
         regraPesquisa,
         regraSemTermosExcluidos(termosExcluidosBalancim),
@@ -25,6 +27,7 @@ export const buscaBalamcimB: ConfiguracaoBusca<ExtracaoBalancim> = {
 }
 
 export const buscaBalamcimC : ConfiguracaoBusca<ExtracaoBalancim> = {
+    termoPesquisa: "balancim",
     regras: [
         regraPesquisa,
         regraSemTermosExcluidos(termosExcluidosBalancim),
@@ -34,6 +37,7 @@ export const buscaBalamcimC : ConfiguracaoBusca<ExtracaoBalancim> = {
 }
 
 export const buscaBalancimAdmissao : ConfiguracaoBusca<ExtracaoBalancim> = {
+    termoPesquisa: "balancim",
     regras: [
         regraPesquisa,
         regraSemTermosExcluidos(termosExcluidosBalancim),
@@ -43,6 +47,7 @@ export const buscaBalancimAdmissao : ConfiguracaoBusca<ExtracaoBalancim> = {
 }
 
 export const buscaBalancimEscape : ConfiguracaoBusca<ExtracaoBalancim> = {
+    termoPesquisa: "balancim",
     regras: [
         regraPesquisa,
         regraSemTermosExcluidos(termosExcluidosBalancim),

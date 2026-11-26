@@ -1,60 +1,56 @@
 import normalizarTexto from "../util/normalizarTexto.js";
-import { Motocicleta } from "./tipos.js";
+import { GrupoMotocicletas } from "./tipos.js";
 
 export type AlternativaPesquisa = {
   pesquisa: string;
   termosObrigatorios: string[];
-  termoAlternativo:string | null ;
+  identificacao: string;
 };
 
 export default function gerarPesquisas(
-  motocicletas: Motocicleta[],
+  grupo: GrupoMotocicletas,
   nomePeca: string,
 ): AlternativaPesquisa[] {
   const alternativas = new Map<string, AlternativaPesquisa>();
 
-  for (const motocicleta of motocicletas) {
+  for (const motocicleta of grupo.motocicletas) {
     const modelo = motocicleta.modelo.trim();
 
     if (!modelo) {
       continue;
     }
 
-    const versoes = motocicleta.versoes;
+    if (motocicleta.versoes.length === 0) {
+      adicionarAlternativa(modelo);
+    }
 
-    // Pesquisa pelo modelo principal.
-    adicionarAlternativa(modelo, null);
+    for (const versao of motocicleta.versoes) {
+      const nome = versao.nome?.trim();
+      const alias = versao.alias?.trim();
+      const complemento = nome ? ` ${nome}` : "";
 
-    for (const versao of versoes) {
-      const titulo = versao.titulo.trim();
-      const apelido = versao.apelido.trim();
+      // Toda versão pode ser encontrada pela nomenclatura do modelo.
+      adicionarAlternativa(`${modelo}${complemento}`);
 
-      if (apelido) {
-        adicionarAlternativa(titulo, apelido);
-      } else {
-        adicionarAlternativa(titulo, null)
+      // O alias é uma segunda pesquisa, nunca um termo adicional obrigatório.
+      if (alias) {
+        adicionarAlternativa(`${alias}${complemento}`);
       }
     }
 
-    function adicionarAlternativa(
-      nomeModelo: string,
-      termoAlternativo: string | null,
-    ) {
-      const pesquisa = `${nomePeca} ${nomeModelo} ${termoAlternativo ?? ""}`.trim();
-
-      const termosObrigatorios = normalizarTexto(nomeModelo)
+    function adicionarAlternativa(identificacao: string) {
+      const termosObrigatorios = normalizarTexto(identificacao)
         .split(/\s+/)
         .filter(Boolean);
 
+      const pesquisa = `${nomePeca} ${identificacao}`.trim();
       const chave = normalizarTexto(pesquisa);
 
       if (!alternativas.has(chave)) {
         alternativas.set(chave, {
           pesquisa,
           termosObrigatorios,
-          termoAlternativo: termoAlternativo
-            ? normalizarTexto(termoAlternativo)
-            : null,
+          identificacao,
         });
       }
     }

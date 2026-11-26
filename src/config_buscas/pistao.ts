@@ -12,6 +12,7 @@ import {
 } from "../main/regras.js";
 
 export const buscaPistao: ConfiguracaoBusca<string> = {
+  termoPesquisa: "pistao",
   regras: [
     regraPesquisa,
     regraPistao,
@@ -29,6 +30,7 @@ export const buscaPistao: ConfiguracaoBusca<string> = {
 };
 
 export const buscaPistaoComAnel: ConfiguracaoBusca<string> = {
+  termoPesquisa: "pistao",
   regras: [
     regraPesquisa,
     regraPistao,
