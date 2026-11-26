@@ -44,11 +44,11 @@ export default function gerarUrl({
       break;
   }
 
-  // const marcaMl = `_BRAND_${12084392}`
-  // const categoriaMl = `acessorios-veiculos/pecas-motos-quadriciclos/motor/`
+  const marcaMl = `_BRAND_${12084392}`
+  const categoriaMl = `acessorios-veiculos/pecas-motos-quadriciclos/motor/pistoes/`
 
-  const marcaMl = ``
-  const categoriaMl = ``
+  // const marcaMl = ``
+  // const categoriaMl = ``
   
 
   return `https://lista.mercadolivre.com.br/${categoriaMl}${slug}_CustoFrete_Gratis${paginaMl}${marcaMl}${ordenacaoMl}_NoIndex_True`;

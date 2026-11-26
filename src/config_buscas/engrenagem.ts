@@ -1,14 +1,15 @@
 import { ConfiguracaoBusca } from "../main/tipos.js";
 import { regraPesquisa, regraSemTermosExcluidos, regraEngrenagem } from "../main/regras.js";
-import { EngrenagemCambio, MARCHAS, Marcha, extrairEngrenagensCambio } from "../extratores/marchas.js";
+import { EngrenagemCambio, MARCHAS, Marcha, extrairEngrenagensCambio } from "../extratores/engrenagensCambio.js";
+import { TipoEngrenagem } from "../detectores/tipoEngrenagem.js";
+import { extrairEngrenagensTacometro } from "../extratores/engrenagensTacometro.js";
 
-const termosExcluidosEngCambio = [
+const termosExcluidosEngrenagem = [
   "partida",
   "pedal",
   "chaveta",
   "mola",
   "alavanca",
-  "tacometro",
   "arruela",
   "retentor",
   "trava",
@@ -29,6 +30,11 @@ const termosExcluidosEngCambio = [
   "4200",
   "4300",
 ];
+
+const termosExcluidosEngCambio = [
+  ...termosExcluidosEngrenagem,
+  "tacometro"
+]
 
 const termosExcluidosPorTipo = {
   motora: ["movida", "secundaria", "secundario", "pinhao"],
@@ -153,4 +159,16 @@ export const buscaEngrenagensCambio: ConfiguracaoBusca<EngrenagemCambio> = {
 
   chaveGrupo: (engrenagem) =>
     `${engrenagem.marcha}_${engrenagem.tipo}`,
+};
+
+export const buscaEngrenagensTacometro: ConfiguracaoBusca<TipoEngrenagem> = {
+  regras: [
+    regraPesquisa,
+    regraEngrenagem,
+    regraSemTermosExcluidos(
+      termosExcluidosEngrenagem,
+    ),
+  ],
+  extrator: extrairEngrenagensTacometro,
+  chaveGrupo: (tipo) => tipo,
 };

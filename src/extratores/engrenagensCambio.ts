@@ -1,3 +1,8 @@
+import {
+  detectarTipoEngrenagem,
+  TipoEngrenagem,
+} from "../detectores/tipoEngrenagem.js";
+
 export type ConfiguracaoMarcha = {
   termos: string[];
 };
@@ -34,17 +39,10 @@ export const MARCHAS = {
 
 export type Marcha = keyof typeof MARCHAS;
 
-export type TipoEngrenagemCambio = "motora" | "movida";
-
 export type EngrenagemCambio = {
   marcha: Marcha;
-  tipo: TipoEngrenagemCambio;
+  tipo: TipoEngrenagem;
 };
-
-const termosTipoEngrenagem = {
-  motora: ["motora", "primaria", "primario"],
-  movida: ["movida", "secundaria", "secundario"],
-} satisfies Record<TipoEngrenagemCambio, string[]>;
 
 function normalizarTexto(texto: string): string {
   return texto
@@ -75,21 +73,7 @@ export function extrairEngrenagensCambio(
 
   const engrenagensEncontradas: EngrenagemCambio[] = [];
 
-  let tipo: TipoEngrenagemCambio | null = null;
-
-  if (
-    termosTipoEngrenagem.motora.some((termo) =>
-      contemTermo(tituloNormalizado, termo),
-    )
-  ) {
-    tipo = "motora";
-  } else if (
-    termosTipoEngrenagem.movida.some((termo) =>
-      contemTermo(tituloNormalizado, termo),
-    )
-  ) {
-    tipo = "movida";
-  }
+  const tipo = detectarTipoEngrenagem(titulo);
 
   if (!tipo) {
     return engrenagensEncontradas;

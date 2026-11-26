@@ -3,11 +3,11 @@ import { chromium } from "playwright";
 import gerarUrl from "./main/gerarUrl.js";
 import encontrarProdutos from "./main/encontrarProdutos.js";
 import { ArgumentosPesquisa, Produto } from "./main/tipos.js";
-import { buscaArvoreComandoValvulas } from "./config_buscas/arvoreComandoValvulas.js";
+import { buscaPistaoComAnel } from "./config_buscas/pistao.js";
 
 
-const pesquisaInput = "Arvore Comando Turuna Xls";
-const grupoInput = "";
+const pesquisaInput = "Pistão Rd 125 Std";
+const grupoInput = "STD";
 
 
 const context = await chromium.launchPersistentContext("./scraping-ml", {
@@ -80,12 +80,12 @@ async function testar({
       }),
     );
 
-  const termosObrigatorios = ["turuna"];
+  const termosObrigatorios = ["rd", "125"];
 
   const resultadoAtual = encontrarProdutos(
     produtos,
     termosObrigatorios,
-    buscaArvoreComandoValvulas,
+    buscaPistaoComAnel,
   );
 
   const gruposAcumulados = {
