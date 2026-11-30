@@ -3,6 +3,7 @@ import { regraPesquisa, regraSemTermosExcluidos, regraEngrenagem } from "../main
 import { EngrenagemCambio, MARCHAS, Marcha, extrairEngrenagensCambio } from "../extratores/engrenagensCambio.js";
 import { TipoEngrenagem } from "../detectores/tipoEngrenagem.js";
 import { extrairEngrenagensTacometro } from "../extratores/engrenagensTacometro.js";
+import normalizarTexto from "../util/normalizarTexto.js";
 
 const termosExcluidosEngrenagem = [
   "partida",
@@ -64,7 +65,7 @@ function criarBuscaEngrenagemCambio({
   tipo,
 }: ConfiguracaoBuscaEngrenagemCambio): ConfiguracaoBusca {
   return {
-    termoPesquisa: "engrenagem cambio",
+    termoPesquisa: `engrenagem ${tipo} ${normalizarTexto(marchas[0])}`,
     regras: [
       regraPesquisa,
       regraEngrenagem,
@@ -148,7 +149,7 @@ export const buscaEngrenagem6AMovida = criarBuscaEngrenagemCambio({
 });
 
 export const buscaEngrenagensCambio: ConfiguracaoBusca<EngrenagemCambio> = {
-  termoPesquisa: "engrenagem cambio",
+  termoPesquisa: "engrenagem marcha",
   regras: [
     regraPesquisa,
     regraEngrenagem,

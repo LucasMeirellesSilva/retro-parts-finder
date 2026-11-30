@@ -29,13 +29,14 @@ export const regraSemCamisaOuCilindro: RegraBusca = ({ titulo }) =>
   !["camisa", "cilindro"].some((t) => titulo.includes(t));
 
 export const regraPistaoSemAneis: RegraBusca = ({ titulo }) => {
-  const temPalavraAneis = titulo.includes("anel") || titulo.includes("aneis");
-
-  const semAnel = /\b(?:sem|s\/)\s*-?\s*an(?:el|eis|éis)\b/i.test(titulo);
-
   const ehKit = /\bkits?\b/i.test(titulo);
+  const tituloSemNegacoesDeAnel = titulo.replace(
+    /\b(?:sem|s\/)\s*-?\s*an(?:el|eis|éis)\b/gi,
+    "",
+  );
+  const temAnelAfirmativo = /\ban(?:el|eis|éis)\b/i.test(tituloSemNegacoesDeAnel);
 
-  return ehKit || (temPalavraAneis && !semAnel);
+  return !ehKit && !temAnelAfirmativo;
 };
 
 export const regraNaoJogoDeAneis: RegraBusca = ({ titulo }) => {

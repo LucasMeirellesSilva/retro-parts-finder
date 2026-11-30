@@ -95,7 +95,7 @@ export function extrairMedidas(
       const inteiro = medida.toString();
 
       regex = new RegExp(
-        `\\b${inteiro}(?:[,.]0{1,2})?(?:\\s*mm)?\\b`,
+        `\\b${inteiro}(?:[,.]0{1,2})?(?![\\d,.])(?:\\s*mm)?\\b`,
         "i",
       );
     } else {

@@ -1,12 +1,35 @@
 import { chromium } from "playwright";
 
 import executarBusca from "./main/executarBusca.js";
-import { GrupoMotocicletas } from "./main/tipos.js";
-import { buscaPistaoComAnel } from "./config_buscas/pistao.js";
+import { GrupoMotocicletas, Produto } from "./main/tipos.js";
+import { formatarMedida } from "./extratores/medidas.js";
+import { buscaPistaoSemAnel } from "./config_buscas/pistao.js";
+
+function valorNumerico(preco: string): number {
+  const normalizado = preco.trim().replace(/[^\d,.-]/g, "").replace(/\./g, "").replace(",", ".");
+  const valor = Number(normalizado);
+
+  return normalizado && Number.isFinite(valor) ? valor : Number.POSITIVE_INFINITY;
+}
+
+function ordenarPorPreco(produtos: Produto[]): Produto[] {
+  return [...produtos].sort((a, b) =>
+    valorNumerico(a.preco) - valorNumerico(b.preco)
+    || a.titulo.localeCompare(b.titulo, "pt-BR"),
+  );
+}
+
+function formatarNomeGrupo(grupo: string): string {
+  if (/^(?:STD|null|\d{3})$/.test(grupo)) {
+    return formatarMedida(grupo);
+  }
+
+  return grupo.replaceAll("_", " ");
+}
 
 // Hardcode temporário enquanto não há API
 const grupoRd125: GrupoMotocicletas = {
-  nome: "RD 125 RDZ 125",
+  nome: "RD 125",
   motocicletas: [
     {
       marca: "Yamaha",
@@ -18,14 +41,16 @@ const grupoRd125: GrupoMotocicletas = {
       modelo: "RDZ 125",
       versoes: [
         { anos: [] }, 
-        { alias: "RDZ 125 II", anos: [] }
+        // { alias: "RDZ 125 II", anos: [] }
       ],
     },
   ],
 };
 
 const context = await chromium.launchPersistentContext("./scraping-ml", {
+  executablePath: "/usr/bin/brave-browser",
   headless: false,
+  viewport: null
 });
 
 const page = context.pages()[0] ?? (await context.newPage());
@@ -34,18 +59,37 @@ try {
   const resultado = await executarBusca({
     page,
     grupoMotocicletas: grupoRd125,
-    configuracao: buscaPistaoComAnel,
+    configuracao: buscaPistaoSemAnel,
   });
 
   console.log("Total encontrados:", resultado.filtrados.length);
-  resultado.filtrados.forEach((produto, index) => {
-    console.log(`\n#${index + 1}`, produto.titulo, `R$ ${produto.preco}`);
-  });
+
+  const grupos = Object.entries(resultado.grupos ?? {})
+    .filter(([, produtos]) => produtos.length > 0)
+    .sort(([grupoA], [grupoB]) =>
+      grupoA.localeCompare(grupoB, "pt-BR", { numeric: true, sensitivity: "base" }),
+    );
+
+  if (grupos.length > 0) {
+    for (const [grupo, produtos] of grupos) {
+      console.log(`\nGrupo ${formatarNomeGrupo(grupo)}:`);
+      ordenarPorPreco(produtos).forEach((produto, index) => {
+        console.log(`\n#${index + 1}`, produto.titulo, `\nR$ ${produto.preco}`);
+      });
+    }
+  } else {
+    ordenarPorPreco(resultado.filtrados).forEach((produto, index) => {
+      console.log(`\n#${index + 1}`, produto.titulo, `\nR$ ${produto.preco}`);
+    });
+  }
 } finally {
-  console.log("\nPressione ENTER para fechar...");
-  process.stdin.resume();
-  process.stdin.once("data", async () => {
+  try {
+    await Promise.all(
+      context.pages()
+        .filter((pagina) => !pagina.isClosed())
+        .map((pagina) => pagina.close()),
+    );
+  } finally {
     await context.close();
-    process.exit(0);
-  });
+  }
 }

@@ -11,8 +11,8 @@ import {
   regraNaoIncompleto,
 } from "../main/regras.js";
 
-export const buscaPistao: ConfiguracaoBusca<string> = {
-  termoPesquisa: "pistao",
+export const buscaPistaoSemAnel: ConfiguracaoBusca<string> = {
+  termoPesquisa: "pistao sem aneis",
   regras: [
     regraPesquisa,
     regraPistao,
@@ -30,7 +30,7 @@ export const buscaPistao: ConfiguracaoBusca<string> = {
 };
 
 export const buscaPistaoComAnel: ConfiguracaoBusca<string> = {
-  termoPesquisa: "pistao",
+  termoPesquisa: "pistao e aneis",
   regras: [
     regraPesquisa,
     regraPistao,
