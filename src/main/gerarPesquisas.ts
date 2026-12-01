@@ -5,6 +5,7 @@ export type AlternativaPesquisa = {
   pesquisa: string;
   termosObrigatorios: string[];
   identificacao: string;
+  anosVersao?: number[];
 };
 
 export default function gerarPesquisas(
@@ -28,29 +29,36 @@ export default function gerarPesquisas(
       const nome = versao.nome?.trim();
       const alias = versao.alias?.trim();
       const complemento = nome ? ` ${nome}` : "";
+      const anosVersao = versao.anos.length > 0 ? versao.anos : undefined;
 
       // Toda versão pode ser encontrada pela nomenclatura do modelo.
-      adicionarAlternativa(`${modelo}${complemento}`);
+      adicionarAlternativa(`${modelo}${complemento}`, anosVersao);
 
       // O alias é uma segunda pesquisa, nunca um termo adicional obrigatório.
       if (alias) {
-        adicionarAlternativa(`${alias}${complemento}`);
+        adicionarAlternativa(`${alias}${complemento}`, anosVersao);
       }
     }
 
-    function adicionarAlternativa(identificacao: string) {
+    function adicionarAlternativa(identificacao: string, anosVersao?: number[]) {
       const termosObrigatorios = normalizarTexto(identificacao)
         .split(/\s+/)
         .filter(Boolean);
 
       const pesquisa = `${nomePeca} ${identificacao}`.trim();
       const chave = normalizarTexto(pesquisa);
+      const existente = alternativas.get(chave);
 
-      if (!alternativas.has(chave)) {
+      if (existente) {
+        existente.anosVersao = existente.anosVersao === undefined || anosVersao === undefined
+          ? undefined
+          : [...new Set([...existente.anosVersao, ...anosVersao])];
+      } else {
         alternativas.set(chave, {
           pesquisa,
           termosObrigatorios,
           identificacao,
+          anosVersao,
         });
       }
     }

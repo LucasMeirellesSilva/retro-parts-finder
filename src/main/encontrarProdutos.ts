@@ -7,11 +7,13 @@ import {
 } from "./tipos.js";
 
 import normalizarTexto from "../util/normalizarTexto.js";
+import { anuncioCompativelComAnos } from "../detectores/anos.js";
 
 export default function encontrarProdutos<T>(
   produtos: Produto[],
   termosObrigatorios: string[],
   config: ConfiguracaoBusca<T>,
+  anosVersao?: number[],
 ) {
   const filtrados = produtos.filter((produto) => {
     const ctx: ContextoBusca = {
@@ -20,7 +22,8 @@ export default function encontrarProdutos<T>(
       termosObrigatorios,
     };
 
-    return config.regras.every((regra) => regra(ctx));
+    return config.regras.every((regra) => regra(ctx))
+      && (anosVersao === undefined || anuncioCompativelComAnos(produto.titulo, anosVersao));
   });
 
   let resultadosExtracao: ResultadoExtracao<T>[] | undefined;

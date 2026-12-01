@@ -42,8 +42,8 @@ async function aguardarConfirmacaoFechamento(mensagem: string): Promise<void> {
 }
 
 // Hardcode temporário enquanto não há API
-const grupoRd125: GrupoMotocicletas = {
-  nome: "RDZ",
+const grupoDt180: GrupoMotocicletas = {
+  nome: "DT 180",
   motocicletas: [
     // {
     //   marca: "Yamaha",
@@ -52,9 +52,9 @@ const grupoRd125: GrupoMotocicletas = {
     // },
     {
       marca: "Yamaha",
-      modelo: "RDZ 125",
+      modelo: "DT 180",
       versoes: [
-        { anos: [] }, 
+        { anos: [1981, 1982, 1983, 1984] }, 
         // { alias: "RDZ 125 II", anos: [] }
       ],
     },
@@ -72,7 +72,8 @@ const page = context.pages()[0] ?? (await context.newPage());
 try {
   const resultado = await executarBusca({
     page,
-    grupoMotocicletas: grupoRd125,
+    grupoMotocicletas: grupoDt180
+  ,
     configuracao: buscaParalamaTraseiro,
   });
 

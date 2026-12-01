@@ -28,7 +28,12 @@ async function executarAlternativa<T>(
 
   for (let pagina = 1; pagina <= paginaMaxima && aceitos.length < minimoResultados; pagina++) {
     const produtos = await buscarPagina(page, alternativa.pesquisa, pagina);
-    aceitos.push(...encontrarProdutos(produtos, alternativa.termosObrigatorios, configuracao).filtrados);
+    aceitos.push(...encontrarProdutos(
+      produtos,
+      alternativa.termosObrigatorios,
+      configuracao,
+      alternativa.anosVersao,
+    ).filtrados);
   }
 
   return aceitos;

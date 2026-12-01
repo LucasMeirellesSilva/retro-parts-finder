@@ -13,16 +13,17 @@ test("gera termos do modelo sem usar a marca", () => {
   const alternativas = gerarPesquisas(grupo([{
     marca: "Yamaha",
     modelo: "DT 180",
-    versoes: [{ anos: { anos: [1980] } }],
+    versoes: [{ anos: [1980] }],
   }]), "pistao");
 
   assert.deepEqual(alternativas.map(({ termosObrigatorios }) => termosObrigatorios), [["dt", "180"]]);
+  assert.deepEqual(alternativas.map(({ anosVersao }) => anosVersao), [[1980]]);
 });
 
 test("acrescenta o nome da versão ao modelo", () => {
   const alternativas = gerarPesquisas(grupo([{
     modelo: "DT 180",
-    versoes: [{ nome: "Super", anos: { anos: [] } }],
+    versoes: [{ nome: "Super", anos: [] }],
   }]), "pistao");
 
   assert.deepEqual(alternativas.map(({ termosObrigatorios }) => termosObrigatorios), [["dt", "180", "super"]]);
@@ -30,8 +31,8 @@ test("acrescenta o nome da versão ao modelo", () => {
 
 test("pesquisa modelo e alias de uma versão, inclusive em grupos com várias motos", () => {
   const alternativas = gerarPesquisas(grupo([
-    { modelo: "DT 180", versoes: [{ alias: "DTN 180", anos: { anos: [] } }] },
-    { modelo: "CG 125", versoes: [{ anos: { anos: [] } }] },
+    { modelo: "DT 180", versoes: [{ alias: "DTN 180", anos: [] }] },
+    { modelo: "CG 125", versoes: [{ anos: [] }] },
   ]), "pistao");
 
   assert.deepEqual(alternativas.map(({ termosObrigatorios }) => termosObrigatorios), [
