@@ -1,6 +1,7 @@
 import { RegraBusca } from "./tipos.js";
 import normalizarTexto from "../util/normalizarTexto.js";
 import { detectarIdentificadoresBalancim, IdentificadorBalancim } from "../detectores/identificadoresBalancim.js";
+import { detectarPresencaChave } from "../detectores/presencaChave.js";
 import { detectarTipoValvula, TipoValvula } from "../detectores/tipoValvula.js";
 
 function primeiraOcorrencia(texto: string, palavras: string[]) {
@@ -24,6 +25,9 @@ export const regraPesquisa: RegraBusca = ({ titulo, termosObrigatorios }) =>
 
 export const regraPistao: RegraBusca = ({ titulo }) =>
   titulo.includes("pistao");
+
+export const regraPresencaChaveDetectada: RegraBusca = ({ titulo }) =>
+  detectarPresencaChave(titulo) !== undefined;
 
 export const regraSemCamisaOuCilindro: RegraBusca = ({ titulo }) =>
   !["camisa", "cilindro"].some((t) => titulo.includes(t));

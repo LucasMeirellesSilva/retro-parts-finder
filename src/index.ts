@@ -1,9 +1,10 @@
 import { chromium } from "playwright";
+import { createInterface } from "node:readline/promises";
 
 import executarBusca from "./main/executarBusca.js";
 import { GrupoMotocicletas, Produto } from "./main/tipos.js";
 import { formatarMedida } from "./extratores/medidas.js";
-import { buscaPistaoSemAnel } from "./config_buscas/pistao.js";
+import { buscaParalamaTraseiro } from "./config_buscas/paralama.js";
 
 function valorNumerico(preco: string): number {
   const normalizado = preco.trim().replace(/[^\d,.-]/g, "").replace(/\./g, "").replace(",", ".");
@@ -27,15 +28,28 @@ function formatarNomeGrupo(grupo: string): string {
   return grupo.replaceAll("_", " ");
 }
 
+async function aguardarConfirmacaoFechamento(mensagem: string): Promise<void> {
+  const readline = createInterface({
+    input: process.stdin,
+    output: process.stdout,
+  });
+
+  try {
+    await readline.question(mensagem);
+  } finally {
+    readline.close();
+  }
+}
+
 // Hardcode temporário enquanto não há API
 const grupoRd125: GrupoMotocicletas = {
-  nome: "RD 125",
+  nome: "RDZ",
   motocicletas: [
-    {
-      marca: "Yamaha",
-      modelo: "RD 125",
-      versoes: [{ anos: [] }],
-    },
+    // {
+    //   marca: "Yamaha",
+    //   modelo: "RD 125",
+    //   versoes: [{ anos: [] }],
+    // },
     {
       marca: "Yamaha",
       modelo: "RDZ 125",
@@ -59,7 +73,7 @@ try {
   const resultado = await executarBusca({
     page,
     grupoMotocicletas: grupoRd125,
-    configuracao: buscaPistaoSemAnel,
+    configuracao: buscaParalamaTraseiro,
   });
 
   console.log("Total encontrados:", resultado.filtrados.length);
@@ -82,6 +96,11 @@ try {
       console.log(`\n#${index + 1}`, produto.titulo, `\nR$ ${produto.preco}`);
     });
   }
+
+  const mensagem = resultado.filtrados.length === 0
+    ? "\nNenhum resultado encontrado. Pressione ENTER para fechar..."
+    : "\nBusca concluída. Pressione ENTER para fechar...";
+  await aguardarConfirmacaoFechamento(mensagem);
 } finally {
   try {
     await Promise.all(
