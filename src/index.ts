@@ -4,7 +4,7 @@ import { createInterface } from "node:readline/promises";
 import executarBusca from "./main/executarBusca.js";
 import { GrupoMotocicletas, Produto } from "./main/tipos.js";
 import { formatarMedida } from "./extratores/medidas.js";
-import { buscaParalamaTraseiro } from "./config_buscas/paralama.js";
+import { buscaPistaoComAnel } from "./config_buscas/pistao.js";
 
 function valorNumerico(preco: string): number {
   const normalizado = preco.trim().replace(/[^\d,.-]/g, "").replace(/\./g, "").replace(",", ".");
@@ -54,7 +54,7 @@ const grupoDt180: GrupoMotocicletas = {
       marca: "Yamaha",
       modelo: "DT 180",
       versoes: [
-        { anos: [1981, 1982, 1983, 1984] }, 
+        { anos: [1985, 1986, 1987, 1988] }, 
         // { alias: "RDZ 125 II", anos: [] }
       ],
     },
@@ -64,7 +64,15 @@ const grupoDt180: GrupoMotocicletas = {
 const context = await chromium.launchPersistentContext("./scraping-ml", {
   executablePath: "/usr/bin/brave-browser",
   headless: false,
-  viewport: null
+});
+
+await context.addInitScript(() => {
+  Object.defineProperty(Navigator.prototype, "webdriver", {
+    get() {
+      return false;
+    },
+    configurable: true,
+  });
 });
 
 const page = context.pages()[0] ?? (await context.newPage());
@@ -74,7 +82,8 @@ try {
     page,
     grupoMotocicletas: grupoDt180
   ,
-    configuracao: buscaParalamaTraseiro,
+    configuracao: buscaPistaoComAnel
+    ,
   });
 
   console.log("Total encontrados:", resultado.filtrados.length);

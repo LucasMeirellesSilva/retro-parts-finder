@@ -15,7 +15,7 @@ type GerarUrlArgs = {
 export default function gerarUrl({
   pesquisa,
   pagina = 1,
-  ordenacao = Ordenacao.MENOR_PRECO,
+  ordenacao,
 }: GerarUrlArgs): string {
   const slug = gerarSlugPesquisa(pesquisa);
 
@@ -44,10 +44,10 @@ export default function gerarUrl({
       break;
   }
 
-  // const marcaMl = `_BRAND_${12084392}`
+  const marcaMl = `_BRAND_${12084392}`
   const categoriaMl = `acessorios-veiculos/`
 
-  const marcaMl = ``
+  // const marcaMl = ``
   // const categoriaMl = ``
   
 
