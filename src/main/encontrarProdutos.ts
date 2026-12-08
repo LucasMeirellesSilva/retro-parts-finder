@@ -14,8 +14,9 @@ export default function encontrarProdutos<T>(
   termosObrigatorios: string[],
   config: ConfiguracaoBusca<T>,
   anosVersao?: number[],
+  grupo?: string,
 ) {
-  const filtrados = produtos.filter((produto) => {
+  let filtrados = produtos.filter((produto) => {
     const ctx: ContextoBusca = {
       produto,
       titulo: normalizarTexto(produto.titulo),
@@ -55,6 +56,17 @@ export default function encontrarProdutos<T>(
         grupos[grupo] ??= [];
         grupos[grupo].push(produto);
       }
+    }
+  }
+
+  if (grupo !== undefined) {
+    const produtosDoGrupo = new Set(grupos?.[grupo] ?? []);
+    filtrados = filtrados.filter((produto) => produtosDoGrupo.has(produto));
+    resultadosExtracao = resultadosExtracao?.filter(({ produto }) =>
+      produtosDoGrupo.has(produto),
+    );
+    if (grupos) {
+      grupos = { [grupo]: grupos[grupo] ?? [] };
     }
   }
 

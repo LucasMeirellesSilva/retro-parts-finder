@@ -1,4 +1,5 @@
 import { Page } from "playwright";
+import type { Ordenacao } from "./gerarUrl.js";
 
 export type Produto = {
   titulo: string;
@@ -75,12 +76,15 @@ export type ResultadoBusca<T> = {
   filtrados: Produto[];
   resultadosExtracao?: ResultadoExtracao<T>[];
   grupos?: Record<string, Produto[]>;
+  ordenacao?: Ordenacao;
 };
 
 export type ArgumentosExecucaoBusca<T> = {
   page: Page;
   grupoMotocicletas: GrupoMotocicletas;
   configuracao: ConfiguracaoBusca<T>;
+  grupo?: string;
   paginaMaxima?: number;
   minimoResultados?: number;
+  ordenacao?: Ordenacao;
 };
