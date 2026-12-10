@@ -4,11 +4,9 @@ import { createInterface } from "node:readline/promises";
 import executarBusca from "./main/executarBusca.js";
 import { GrupoMotocicletas } from "./main/tipos.js";
 import { formatarMedida } from "./extratores/medidas.js";
-import { buscaPistaoComAnel } from "./config_buscas/pistao.js";
 import { Ordenacao } from "./main/gerarUrl.js";
 import ordenarProdutos from "./main/ordenarProdutos.js";
-import { buscaParalamaDianteiro } from "./config_buscas/paralama.js";
-import { buscaAneis } from "./config_buscas/anel.js";
+import { buscaPistaoComAnel } from "./config_buscas/pistao.js";
 
 function formatarNomeGrupo(grupo: string): string {
   if (/^(?:STD|null|\d{3})$/.test(grupo)) {
@@ -32,20 +30,20 @@ async function aguardarConfirmacaoFechamento(mensagem: string): Promise<void> {
 }
 
 // Hardcode temporário enquanto não há API
-const grupoAgrales: GrupoMotocicletas = {
-  nome: "XLX 350",
+const grupoRd135: GrupoMotocicletas = {
+  nome: "RD 125 RDZ 125",
   motocicletas: [
     {
-      marca: "Honda",
-      modelo: "XLX 350",
+      marca: "Yamaha",
+      modelo: "RD 135",
       versoes: [{ anos: [] }],
     },
     // {
     //   marca: "Yamaha",
-    //   modelo: "RDZ 135",
+    //   modelo: "Agrale 30.0",
     //   versoes: [
     //     { anos: [] },
-    //     // { alias: "RDZ 125 II", anos: [] }
+    // //     // { alias: "RDZ 125 II", anos: [] }
     //   ],
     // },
   ],
@@ -70,10 +68,11 @@ const page = context.pages()[0] ?? (await context.newPage());
 try {
   const resultado = await executarBusca({
     page,
-    grupoMotocicletas: grupoAgrales,
+    grupoMotocicletas: grupoRd135,
     configuracao: buscaPistaoComAnel,
-    grupo: "STD",
-    ordenacao: Ordenacao.RELEVANCIA,
+    marca: { nome: "KMP Premium", externalId: "563" },
+    // grupo: "STD",
+    ordenacao: Ordenacao.MENOR_PRECO,
   });
 
   console.log("Total encontrados:", resultado.filtrados.length);

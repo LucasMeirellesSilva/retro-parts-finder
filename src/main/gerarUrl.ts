@@ -1,4 +1,5 @@
 import gerarSlugPesquisa from "./gerarSlugPesquisa.js";
+import type { Marca } from "./tipos.js";
 
 export enum Ordenacao {
   RELEVANCIA = "relevancia",
@@ -8,12 +9,14 @@ export enum Ordenacao {
 
 type GerarUrlArgs = {
   pesquisa: string;
+  marca?: Marca;
   pagina?: number;
   ordenacao?: Ordenacao;
 };
 
 export default function gerarUrl({
   pesquisa,
+  marca,
   pagina = 1,
   ordenacao = Ordenacao.MENOR_PRECO,
 }: GerarUrlArgs): string {
@@ -44,10 +47,9 @@ export default function gerarUrl({
       break;
   }
 
-  // const marcaMl = `_BRAND_${12084392}`
   const categoriaMl = `acessorios-veiculos/`
 
-  const marcaMl = ``
+  const marcaMl = marca ? `_BRAND_${marca.externalId}` : ""
   // const categoriaMl = ``
   
 

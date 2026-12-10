@@ -1,5 +1,9 @@
 import encontrarProdutos from "./encontrarProdutos.js";
 import gerarPesquisas, { AlternativaPesquisa } from "./gerarPesquisas.js";
+import gerarMarcasBusca, {
+  AlternativaMarcaBusca,
+  tituloContemPremium,
+} from "./gerarMarcasBusca.js";
 import gerarUrl, { Ordenacao } from "./gerarUrl.js";
 import consolidarProdutos from "./consolidarProdutos.js";
 import {
@@ -11,10 +15,11 @@ import {
 async function buscarPagina(
   page: ArgumentosExecucaoBusca<unknown>["page"],
   pesquisa: string,
+  marca: AlternativaMarcaBusca["marca"],
   pagina: number,
   ordenacao: Ordenacao,
 ): Promise<Produto[]> {
-  await page.goto(gerarUrl({ pesquisa, pagina, ordenacao }), { waitUntil: "domcontentloaded", timeout: 10_000 });
+  await page.goto(gerarUrl({ pesquisa, marca, pagina, ordenacao }), { waitUntil: "domcontentloaded", timeout: 10_000 });
   await page.waitForFunction(() => document.querySelector(".ui-search-rescue") || document.querySelectorAll(".poly-card__content").length > 0);
 
   return page.locator(".poly-card__content").evaluateAll((cards) => cards.map((card) => {
@@ -27,20 +32,33 @@ async function buscarPagina(
 async function executarAlternativa<T>(
   argumentos: ArgumentosExecucaoBusca<T>,
   alternativa: AlternativaPesquisa,
+  alternativaMarca: AlternativaMarcaBusca,
   ordenacao: Ordenacao,
 ): Promise<Produto[]> {
   const { page, configuracao, paginaMaxima = 3, minimoResultados = 10 } = argumentos;
   const aceitos: Produto[] = [];
 
   for (let pagina = 1; pagina <= paginaMaxima && aceitos.length < minimoResultados; pagina++) {
-    const produtos = await buscarPagina(page, alternativa.pesquisa, pagina, ordenacao);
-    aceitos.push(...encontrarProdutos(
+    const produtos = await buscarPagina(
+      page,
+      alternativa.pesquisa,
+      alternativaMarca.marca,
+      pagina,
+      ordenacao,
+    );
+    const filtrados = encontrarProdutos(
       produtos,
-      alternativa.termosObrigatorios,
+      [...alternativa.termosObrigatorios, ...alternativaMarca.termosObrigatorios],
       configuracao,
       alternativa.anosVersao,
       argumentos.grupo,
-    ).filtrados);
+    ).filtrados;
+
+    aceitos.push(...(
+      alternativaMarca.termosObrigatorios.includes("Premium")
+        ? filtrados.filter(({ titulo }) => tituloContemPremium(titulo))
+        : filtrados
+    ));
   }
 
   return aceitos;
@@ -52,10 +70,21 @@ export default async function executarBusca<T>(
 ): Promise<ResultadoBusca<T>> {
   const ordenacao = argumentos.ordenacao ?? Ordenacao.MENOR_PRECO;
   const alternativas = gerarPesquisas(argumentos.grupoMotocicletas, argumentos.configuracao.termoPesquisa);
+  const alternativasMarca = gerarMarcasBusca(
+    argumentos.marca,
+    argumentos.configuracao.id === "buscaPistaoComAnel",
+  );
   const encontrados: Produto[] = [];
 
-  for (const alternativa of alternativas) {
-    encontrados.push(...await executarAlternativa(argumentos, alternativa, ordenacao));
+  for (const alternativaMarca of alternativasMarca) {
+    for (const alternativa of alternativas) {
+      encontrados.push(...await executarAlternativa(
+        argumentos,
+        alternativa,
+        alternativaMarca,
+        ordenacao,
+      ));
+    }
   }
 
   const filtrados = consolidarProdutos(encontrados);

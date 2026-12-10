@@ -30,6 +30,7 @@ export const buscaPistaoSemAnel: ConfiguracaoBusca<string> = {
 };
 
 export const buscaPistaoComAnel: ConfiguracaoBusca<string> = {
+  id: "buscaPistaoComAnel",
   termoPesquisa: "pistao e aneis",
   regras: [
     regraPesquisa,

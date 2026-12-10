@@ -7,6 +7,11 @@ export type Produto = {
   link: string;
 };
 
+export type Marca = {
+  nome: string;
+  externalId: string;
+};
+
 export type ContextoBusca = {
   produto: Produto;
   titulo: string;
@@ -20,6 +25,7 @@ export type Extrator<T> = (titulo: string) => T[];
 export type ChaveGrupo<T> = (extracao: T) => string;
 
 export type ConfiguracaoBusca<T = never> = {
+  id?: string;
   termoPesquisa: string;
   regras: RegraBusca[];
   extrator?: Extrator<T>;
@@ -83,6 +89,7 @@ export type ArgumentosExecucaoBusca<T> = {
   page: Page;
   grupoMotocicletas: GrupoMotocicletas;
   configuracao: ConfiguracaoBusca<T>;
+  marca?: Marca;
   grupo?: string;
   paginaMaxima?: number;
   minimoResultados?: number;
